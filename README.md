@@ -26,6 +26,7 @@ client-identifying details and proprietary specifics removed.
 | 14 | [An AI trading control plane with a 17-rail safety engine](./14-ai-trading-control-plane.md) | AI agents · trading safety · human-in-the-loop control planes | `TypeScript` `React 19` `Fastify` `node:sqlite` `Discord` `MCP` |
 | 15 | [A read-only network assessment practice — and a recon tool that won't lie or run unauthorized](./15-network-security-assessment.md) | Network security · authorized assessment · read-only tooling | `Bash` `CLI` `read-only` `evidence-graded` |
 | 16 | [Reverse-engineering a dead online game, then rebuilding it honestly](./16-blocktionary-recovery-and-rebuild.md) | Software archaeology · web RE · game design · cross-platform | `TypeScript` `React Native` `Expo` `Chrome-for-Testing` |
+| 17 | [A design-grade framework for auditing a system you can't afford to break](./17-design-grade-audit-framework.md) | Engineering methodology · multi-agent audit · adversarial verification | `multi-agent` `forcing functions` `honesty-banding` |
 
 ---
 
