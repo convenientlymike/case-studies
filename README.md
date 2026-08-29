@@ -27,6 +27,7 @@ client-identifying details and proprietary specifics removed.
 | 15 | [A read-only network assessment practice — and a recon tool that won't lie or run unauthorized](./15-network-security-assessment.md) | Network security · authorized assessment · read-only tooling | `Bash` `CLI` `read-only` `evidence-graded` |
 | 16 | [Reverse-engineering a dead online game, then rebuilding it honestly](./16-blocktionary-recovery-and-rebuild.md) | Software archaeology · web RE · game design · cross-platform | `TypeScript` `React Native` `Expo` `Chrome-for-Testing` |
 | 17 | [A design-grade framework for auditing a system you can't afford to break](./17-design-grade-audit-framework.md) | Engineering methodology · multi-agent audit · adversarial verification | `multi-agent` `forcing functions` `honesty-banding` |
+| 18 | [A universal offline corpus scraper — polite, resilient, and honest about robots.txt](./18-universal-corpus-scraper.md) | Developer tooling · web scraping · offline full-text search | `Python` `httpx` `Playwright` `SQLite FTS5` `MediaWiki API` |
 
 ---
 
