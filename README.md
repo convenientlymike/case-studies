@@ -28,6 +28,7 @@ client-identifying details and proprietary specifics removed.
 | 16 | [Reverse-engineering a dead online game, then rebuilding it honestly](./16-blocktionary-recovery-and-rebuild.md) | Software archaeology · web RE · game design · cross-platform | `TypeScript` `React Native` `Expo` `Chrome-for-Testing` |
 | 17 | [A design-grade framework for auditing a system you can't afford to break](./17-design-grade-audit-framework.md) | Engineering methodology · multi-agent audit · adversarial verification | `multi-agent` `forcing functions` `honesty-banding` |
 | 18 | [A universal offline corpus scraper — polite, resilient, and honest about robots.txt](./18-universal-corpus-scraper.md) | Developer tooling · web scraping · offline full-text search | `Python` `httpx` `Playwright` `SQLite FTS5` `MediaWiki API` |
+| 19 | [The web-app security triad — and the blue-team half that ships fixed, locked code](./19-web-app-hardening-triad.md) | Application security · offense→law→defense · white-box hardening · forcing functions | `web-app security` `CSP/CORS/RLS` `honesty-banding` `regression gates` |
 
 ---
 
