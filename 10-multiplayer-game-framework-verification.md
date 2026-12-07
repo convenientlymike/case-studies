@@ -3,11 +3,10 @@
 *A ground-up, standalone server framework + a defensive, server-authoritative anti-cheat — and the hero of the story: a three-tier verification ladder where a 289/289-green mock suite hid eight real bugs that only a real-database gate exposed.*
 
 > **Status:** built (commercial, in active development). Told at the architecture level —
-> the *engineering*, not the platform it targets. The game-modding platform, the game, and
-> any specific anti-cheat target are intentionally omitted; `Lua`, `TypeScript`, `React`,
-> and `MariaDB` are named because they're generic. Anti-cheat work here is **defensive and
-> server-authoritative only** — the architecture that makes the server, not the client, the
-> source of truth.
+> the *engineering*, not the platform it runs on. The platform and the game are intentionally
+> omitted; `Lua`, `TypeScript`, `React`, and `MariaDB` are named because they're generic. The
+> anti-cheat is **defensive and server-authoritative** — the architecture that makes the server,
+> not the client, the source of truth.
 
 ## Context
 

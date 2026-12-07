@@ -10,7 +10,7 @@ Skilled trades that run on heavy equipment — concrete pumping, excavation, pav
 
 ## Problem
 
-Owners feel it as a hiring problem, but it isn't a *pay* problem: even at well-above-market wages `[…]`, owners still couldn't keep reliable people — most hires turned out flaky. That reframes it as a **selection** problem, not scarcity or compensation: you can't tell the reliable grinders from the flakes *before* you hire, and you bleed the good ones afterward. The obvious software answer — a two-sided labor marketplace — is a known graveyard: you can't software your way out of a supply shortage, matching has no moat, and even a **>$750M-funded incumbent exited construction staffing**. The real problem was to build something *defensible* that actually attacks selection, without walking into the marketplace trap.
+Owners feel it as a hiring problem, but it isn't a *pay* problem: even at well-above-market wages `[…]`, owners still couldn't keep reliable people — most hires turned out flaky. That reframes it as a **selection** problem, not scarcity or compensation: you can't tell the reliable grinders from the flakes *before* you hire, and you bleed the good ones afterward. The obvious software answer — a two-sided labor marketplace — is a known graveyard: you can't software your way out of a supply shortage, matching has no moat, and even a **well-funded incumbent exited construction staffing**. The real problem was to build something *defensible* that actually attacks selection, without walking into the marketplace trap.
 
 ## Constraints
 

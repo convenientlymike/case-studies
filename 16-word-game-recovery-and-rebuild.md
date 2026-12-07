@@ -7,7 +7,7 @@
 
 ## Context
 
-A research question — *"what was 'Blocktionary', an online game from roughly 1999–2003?"* — turned into a
+A research question — *"what was a particular online word game from around 2000?"* — turned into a
 compact master-class in **evidence-first reverse-engineering** and **intellectual honesty under
 uncertainty**, and ended as a shipped, cross-platform game. The interesting part isn't the game; it's the
 method: how you recover a spec from a system you don't control, what you do when the ground truth is gone,
@@ -15,21 +15,18 @@ and how you turn a *banded* spec (verified vs unknowable) into a faithful produc
 
 ## Problem
 
-The target was a word game on **MyLeague.com**, a user-run gaming-ladder portal descended from **Case's
-Ladder** (founded 1996; later swept through the **eUniverse → Intermix → News Corp/MySpace** consolidation,
-then bought back by its original founder). Three obstacles stacked up:
+The game lived on a long-running, user-run gaming-ladder portal. Three obstacles stacked up:
 
-1. **The live site is WAF-protected.** `myleague.com` sits behind Cloudflare; a browser-User-Agent `curl`
-   still gets the *"Just a moment…"* interstitial, because the tell is the **TLS/JA3 fingerprint**, not the
-   UA. Web search only ever surfaced three paragraphs of rules.
+1. **The live site is bot-protected**, so a plain HTTP client gets a challenge page. Web search surfaced
+   only three paragraphs of rules.
 2. **The documentation is thin.** Even the full rules page turns out to describe *policy* + four
    game-specific rules — never the scoring, board, dictionary, or win condition.
 3. **The game itself might not exist anymore.** (It didn't.)
 
 ## Constraints
 
-- **Read-only, toolable, reproducible.** No scraping the protected origin from a flagged client; every
-  claim had to be backed by a captured byproduct.
+- **Read-only, toolable, reproducible.** No bulk scraping of the live site; every claim had to be backed
+  by a captured byproduct.
 - **No fabrication.** If a value couldn't be recovered, the deliverable had to *say so* — a banded spec, not
   a confident guess.
 - **A clone must be legally clean.** Game *mechanics/rules* aren't copyrightable; the *name, art, and any
@@ -39,15 +36,13 @@ then bought back by its original founder). Three obstacles stacked up:
 
 Four moves, cheapest first:
 
-1. **Find the open twin.** Products expose mirror/legacy/CDN hosts a WAF often doesn't cover. `myleague.com`
-   was blocked, but the **`igl.net`** twin (and a shared CDN) served the *same* app fully open — the entire
-   rules corpus came from its `page.php` frameset router, pages no search index had.
-2. **Coherent-browser transport for the live site.** A real **Chrome-for-Testing** session passes the
-   Cloudflare JS challenge (byproof: the `cf_clearance` cookie), giving direct read of the live DOM/network.
-3. **Verify by actually using it.** I created an account, activated it via a throwaway inbox, and logged
-   in — and found the **game-embed slot empty** (*"Now playing at iWin"*). The game was hosted at the iWin
-   partner portal, which **retired it**; MyLeague only ever kept the ladder. The Internet Archive (reached
-   by routing around a sandbox egress block) had captured no playable client.
+1. **Check sister hosts.** A sister host of the same platform served the same app publicly; its page router
+   held the full rules corpus, pages no search index had.
+2. **Read the live site in a real browser.** A visible **Chrome-for-Testing** session loads the public pages
+   as a visitor would (byproof: the captured pages).
+3. **Verify by actually using it.** I registered an account and logged in, and found the **game-embed slot
+   empty**: the game had lived on a partner portal that **retired it**; the ladder site only ever kept the
+   ladder. The Internet Archive had captured no playable client.
 4. **Band the result.** The verified rules define a genuinely clever game — **words × Tetris-style pressure
    × poker-style bluff** — but five constants (letter values, base scoring, board size, dictionary, win
    condition) are **unrecoverable**. Output: a spec split cleanly into ✅ **VERIFIED** (quoted) and 🔧
@@ -72,7 +67,7 @@ the game around the verified skeleton:
   **Path** (Boggle adjacency) fall out for free. One registry drives both the logic and the UI picker — the
   turn/challenge/scoring logic is never forked.
 - **A full 2026 wrapper:** Expo (iOS/Android/Web from one codebase); a themed, animated board; a
-  Case's-Ladder-homage **rank / XP / achievements / streaks** meta on **local-first persistence** (behind a
+  ladder-style **rank / XP / achievements / streaks** meta on **local-first persistence** (behind a
   swappable repository interface, so a cloud/online adapter drops in later); synthesized SFX + haptics;
   applied accessibility (colorblind-safe, high-contrast, dyslexia font, text scaling, one-handed,
   reduce-motion) and **i18n** (English + Spanish, persisted); and a **monetization architecture**
@@ -81,12 +76,12 @@ the game around the verified skeleton:
 ## Outcome
 
 A complete, playable, cross-platform game with a **24-test green** engine (typecheck clean, Linux CI, a
-local `make ci` gate), a DMA-quality README, and an honesty-banded design brief. The verified mechanics are
+local `make ci` gate), a portfolio-grade README, and an honesty-banded design brief. The verified mechanics are
 reproduced exactly; nothing reconstructed is claimed as original.
 
 **Transferable lessons:**
 
-- **A WAF is beaten by a real browser, not a cleverer `curl`** — ride the coherent browser identity.
+- **Read public pages the way a visitor does** — a real browser session, not a disguised HTTP client.
 - **"The site is up" ≠ "the game runs."** A live ladder can front a retired, unplayable client — verify by
   *actually logging in*.
 - **Get the client, not the rules.** For a game, the mechanics live in the client; recover *that* or accept

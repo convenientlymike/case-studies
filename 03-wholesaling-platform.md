@@ -2,13 +2,14 @@
 
 *A multi-service software stack for real-estate wholesaling: web, seller outreach / telephony, AI lead handling, and durable deal workflows.*
 
-> **Status:** private / in development. Architecture generalized; proprietary specifics removed.
+> **Status:** private · early build — a scaffold with a few paths working end to end; most of the
+> platform is still being built. Architecture generalized; proprietary specifics removed.
 
 ## Context
 
-Real-estate wholesaling runs on high-volume seller outreach, fast lead qualification, and
-deal pipelines that can't drop state — which spans very different runtime needs at once: a
-web product, real-time telephony, an AI layer, and long-running business workflows.
+Real-estate wholesaling runs on seller outreach, fast lead qualification, and deal pipelines
+that can't drop state — which spans very different runtime needs at once: a web product,
+real-time telephony, an AI layer, and long-running business workflows.
 
 ## Problem
 
@@ -34,6 +35,8 @@ un-debuggable mesh.
 
 ## Architecture
 
+The target architecture (an early scaffold; only a few paths are wired end to end so far):
+
 - **Web:** `Next.js`.
 - **Telephony:** a `Go` service for the real-time seller-outreach path.
 - **AI:** `FastAPI` lead-handling / orchestration layer.
@@ -44,8 +47,12 @@ un-debuggable mesh.
 
 ## Outcome
 
-- A wholesaling platform where each concern runs on the right tool and failures are contained.
-- Durable deal workflows that resume correctly across deploys and outages.
-- Real-estate domain logic built on production-grade distributed-systems patterns, end to end.
+- An **early build**: the stack is scaffolded and a few paths run end to end; most of the product
+  is still ahead.
+- The foundations that are hardest to retrofit are **designed in from the start** — the right
+  runtime per job, workflow-engine durability for deal logic, and an analytical path kept off the
+  transactional one.
+- Durability across deploys and outages is a **design requirement, not yet a proven result** — it
+  gets claimed once a test demonstrates it.
 
 *Deeper architecture discussion available on request.*

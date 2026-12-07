@@ -18,7 +18,7 @@ Ad-hoc scrapers fail in a handful of predictable, annoying ways:
 
 1. **They re-fetch everything on every run.** No resume, no idempotency — a crash or a sleep means
    starting over, and re-hammering the source.
-2. **They choke on modern sites.** A JS-rendered SPA shell or a Cloudflare "just a moment" wall
+2. **They choke on modern sites.** A JS-rendered SPA shell or an anti-bot challenge interstitial
    returns HTML that *looks* like a response but contains none of the content.
 3. **They get `robots.txt` wrong — in both directions.** Most ignore it; the ones that respect it
    often use Python's stdlib `urllib.robotparser`, which **false-negatives an explicitly *allowed*
@@ -54,20 +54,21 @@ wildcards.** It's ~40 lines, dependency-free, and correct — verified with nega
 including the exact case the stdlib botches. Being *right* about robots.txt is both a correctness and
 a courtesy property.
 
-**2. The browser tier, validated against real Cloudflare.** The escalation path is the kind of thing
-that's easy to claim and hard to prove. I verified it end-to-end against a live Cloudflare-walled site:
-the static tier received a **5 KB "Just a moment…" 403**; the browser tier rendered **114 KB of real
-content** from the same URL. That's the difference between a scraper that *reports* it fetched a page
-and one that actually did. (The tier is for public content — it's an escalation for JS/anti-bot gating,
-explicitly not a login or paywall bypass.)
+**2. The browser tier, verified end-to-end on a real, widely deployed anti-bot interstitial.** The
+escalation path is the kind of thing that's easy to claim and hard to prove. I verified it end-to-end
+against a live site behind a JS-challenge interstitial: the static tier received a
+**5 KB challenge-page 403**; the browser tier rendered **114 KB of real content** from the same URL.
+That's the difference between a scraper that *reports* it fetched a page and one that actually did.
+(The tier is for public content — it's an escalation for JS/anti-bot gating, explicitly not a login
+or paywall bypass.)
 
 ## Verification
 
 The honesty bar I hold myself to: a capability isn't done until a byproduct proves it.
 
-- A full real crawl: **2,845 articles + 16,362 image URLs** into a 36 MB pack in ~70 s, then BM25
-  search returning ranked hits with highlighted snippets — offline.
-- The browser tier proven against real Cloudflare (above).
+- A full real crawl — thousands of articles and their image URLs into one compact pack in about a
+  minute — then BM25 search returning ranked hits with highlighted snippets, offline.
+- The browser tier proven on a real anti-bot interstitial (above).
 - **19 offline unit tests** (robots matcher, wall detection, wikitext extraction, pack
   upsert/resume/FTS, config validation, search ranking), green in **CI on Python 3.10–3.12**.
 - Builds a clean sdist + wheel; ships a real CLI (`crawl / search / list / info / reprocess`) *and* a

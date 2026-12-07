@@ -8,8 +8,8 @@ anything catastrophic, and without pretending it has an edge it hasn't proven.*
 
 ## Context
 
-A broker shipped a first-class *agentic trading* API (reachable from an LLM over MCP) and a dedicated,
-permission-scoped account for it. Reading account state is safe. **Placing trades is not** — an order is
+An LLM can reach the brokerage account over MCP, with its trade permission confined to a small,
+separately funded account. Reading account state is safe. **Placing trades is not** — an order is
 irreversible, and an LLM is, by default, a *poor* autonomous trader: training-cutoff knowledge, no
 real-time market model, hallucinated tickers, and a tendency to chase narratives. The most rigorous
 public benchmark finds most LLMs can't beat buy-and-hold; the base rate is brutal.
@@ -56,15 +56,15 @@ deliverable, not a footnote.
 
 ## Architecture
 
-- **Safety core (`@rh/core`):** the 17 rails, a conservative paper-fill engine, a barbell strategy, and a
+- **Safety core (`packages/core`):** the 17 rails, a conservative paper-fill engine, a barbell strategy, and a
   cost model — pure, dependency-light, fully unit-tested with negative controls. (`TypeScript`)
-- **The brain (`@rh/db`):** the broker API is a *sensor*; a local SQLite store is the *brain*. It owns
+- **The brain (`packages/db`):** the broker API is a *sensor*; a local SQLite store is the *brain*. It owns
   everything analytical (FIFO tax lots, settled-cash, returns) plus an **append-only, hash-chained
   decision log** that's verified on every boot. (`node:sqlite`, zero native deps)
-- **Control plane (`@rh/api` + `@rh/web`):** a `Fastify` backend (rails-on-every-proposal, local paper
+- **Control plane (`apps/api` + `apps/web`):** a `Fastify` backend (rails-on-every-proposal, local paper
   execution, a housekeeping cron, a notification spine) and a `React 19` dashboard — ten dark-fintech
   panels including the human approval queue.
-- **Reach (`@rh/bot`):** a `discord.js` bot for out-of-band alerts and approve/reject from a phone —
+- **Reach (`apps/bot`):** a `discord.js` bot for out-of-band alerts and approve/reject from a phone —
   operator-locked, and mock-first (disabled until a token is set).
 
 ## Outcome

@@ -5,7 +5,7 @@ runtime — without guessing, without touching the running app's behavior, and v
 turned it into an infallible, integrity-checked asset pipeline.*
 
 > **Status:** research & engineering, told at the methodology level — the *transferable* RE discipline, not
-> any specific title. Upstream tech is named (Unity, IL2CPP, Addressables, UnityPy, Google Cloud Storage);
+> any specific title. Upstream tech is named (Unity, IL2CPP, Addressables, UnityPy);
 > the game and vendor are intentionally omitted. The work is first-party asset datamining (the same thing
 > open datamine communities do): no exploit, no account interaction — observe-only.
 
@@ -21,7 +21,7 @@ first-party, I needed that exact base URL — as the game itself forms it.
 
 The base wasn't a literal I could grep. The Addressables catalog and the app's `aa/settings.json` both
 referenced it only as a **profile-variable placeholder** (the CDN base), substituted at load. A naïve guess
-(host + the obvious path) returned `404 NoSuchKey`: the host was right, the path was incomplete. And the
+(host + the obvious path) returned a `404`: the host was right, the path was incomplete. And the
 *resolved* string wasn't sitting in memory either, because Addressables substitutes the variable at
 **request** time, not catalog-load time — so scraping the heap for the finished URL finds nothing.
 
@@ -37,7 +37,7 @@ referenced it only as a **profile-variable placeholder** (the CDN base), substit
 1. **String-hunt the IL2CPP dump.** The dump yielded a host const and a base-path const
    (`https://…/<AppPrefix>`) — but the *full* base was assembled in code, which is why the static guess 404'd.
 2. **Read the static config for the shape.** The app's Addressables `settings.json` gave the URL **template**
-   (`{CdnBase}/bundles/<platform>/catalog_<n>.hash`) — so I knew exactly what the runtime value slots into.
+   (`{RemoteBase}/…/catalog_<version>.hash`) — so I knew exactly what the runtime value slots into.
 3. **Disassemble the getter.** I disassembled the CDN-base accessor (located via the IL2CPP method table). It
    wasn't returning a constant — it **concatenates a static string with a suffix pulled from a service
    singleton at runtime.** That single read explained *both* mysteries: why it's not a literal, and why the
@@ -57,7 +57,7 @@ referenced it only as a **profile-variable placeholder** (the CDN base), substit
 A captured URL is only useful if the bulk fetch is trustworthy, so I built the fetcher to the same bar:
 
 - **Replicate exactly** — the game's real `User-Agent` (down to the Unity build) and the catalog-resolved path.
-- **Verify every byte** — each download is checked against the CDN's `x-goog-hash` MD5 **and** content-length
+- **Verify every byte** — each download is checked against the CDN's published MD5 content hash **and** content-length
   **and** the Unity bundle magic. A **negative control** proves the check bites: a deliberately-tampered buffer
   is *rejected*, an authentic one accepted — run every time, so the gate can't silently rot into a no-op.
 - **Resumable + idempotent** — a manifest checkpoints state; re-runs skip already-verified bundles.

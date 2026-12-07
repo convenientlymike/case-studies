@@ -11,8 +11,8 @@
 
 I run a custom Android emulator on Apple Silicon. A privileged userspace **daemon** injects
 per-process instrumentation into apps as they fork from `zygote`, and a **diagnostic probe**
-verifies that instrumentation is actually live across ~250 checks. A green probe means the
-platform is doing its job.
+verifies that instrumentation is actually live across a broad battery of checks. A green probe
+means the platform is doing its job.
 
 ## Problem
 
@@ -47,9 +47,9 @@ behind a **false-green**.
   *assumed* was running — is what proved which value was live.
 - **Adversarially verify your own hypotheses.** A parallel analysis proposed a slick
   "native-layer" fix for part of the problem. Before building it, I checked the assumption
-  against how the probe *actually* reads that value — and **refuted my own plan**: the native and
-  framework read-paths are different code, so the hook would have missed entirely. Disproving your
-  own promising idea before spending a day on it is the cheapest win in debugging.
+  against the code path the probe *actually* exercises — and **refuted my own plan**: the native
+  and framework layers are separate code paths, so a native-only fix would have missed entirely.
+  Disproving your own promising idea before spending a day on it is the cheapest win in debugging.
 - **Multi-agent decomposition for the map.** I fanned out independent reads of the platform's
   bring-up and the probe's checks to map every failing signal to its owning mechanism, then
   synthesized a ranked, layer-by-layer fix plan — each layer's confidence explicitly banded.
@@ -60,8 +60,8 @@ The single symptom resolved into a stack of independent causes, each verified be
 
 1. A **SELinux denial** blocked the daemon from compiling the code it injects → it never loaded.
    *Fixed* — a scoped policy grant, hosted in a tracked module so it survives a re-flash.
-2. A benign-but-flagged **emulator marker** property → *fixed*, deleted natively at boot (closed
-   with zero dependency on the daemon).
+2. A **stray system property** → *fixed* at its source during boot (closed with zero dependency on
+   the daemon).
 3. The daemon launched with a **reconnect cap of 3**. A core-service cycle during bring-up
    exhausted those 3 retries and the daemon **exited** — and nothing respawned it. *Fixed* by
    raising the cap so it waits the service out (verified: lifetime ~5 min → **34+ min**, surviving

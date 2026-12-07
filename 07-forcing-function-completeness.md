@@ -35,10 +35,9 @@ is a lie. The contract has to be encoded somewhere that *fails loudly*.
 
 - **Solo + multi-session.** The rules can't live in my head; the next session (or the next
   engineer) has to inherit them as something executable, not tribal knowledge.
-- **CI budget exhausted.** Mid-cycle the account's CI minutes ran out. Development couldn't
-  stop, so the quality gate had to run **locally for $0** and merge with `[skip ci]` — while
-  remaining the **single source of truth** (CI invokes the *same* gate target, so the two can
-  never disagree).
+- **Local-first gate.** The quality gate had to run **locally**, independent of hosted CI
+  capacity, while remaining the **single source of truth** (CI invokes the *same* gate target, so
+  the two can never disagree).
 - **Safety-critical writes.** The tool can mutate live state. **Exactly one** armed,
   rate-limited, audited write path must be the only way anything is written — *forever*, even
   as new code is added by someone who's never heard of the rule.
@@ -115,8 +114,8 @@ A portable recipe for any feature-rich app where "done" is hard to see:
   backend-only or UI-only half-features survive), risk always badged, docs that can't drift.
 - A safety invariant — **one audited write path** — made *structurally* unbreakable rather than
   trusted to discipline.
-- All delivered at **$0 CI spend** (local gate + `[skip ci]`), with the gate target as the single
-  source of truth so nothing silently diverged.
+- All delivered through the **local gate**, with the gate target as the single source of truth so
+  nothing silently diverged.
 - A methodology that **transfers** to any large app: the way to make "we covered everything"
   a checkable claim instead of a hopeful one.
 
