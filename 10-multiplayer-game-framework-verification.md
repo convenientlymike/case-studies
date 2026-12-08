@@ -4,14 +4,14 @@
 
 > **Status:** built (commercial, in active development). Told at the architecture level —
 > the *engineering*, not the platform it runs on. The platform and the game are intentionally
-> omitted; `Lua`, `TypeScript`, `React`, and `MariaDB` are named because they're generic. The
+> omitted; only generic tooling such as `TypeScript` and `React` is named. The
 > anti-cheat is **defensive and server-authoritative** — the architecture that makes the server,
 > not the client, the source of truth.
 
 ## Context
 
-I'm building a commercial **real-time multiplayer game-server framework** for a major
-game-modding platform — and a **defensive, server-authoritative anti-cheat architecture** to
+I'm building a commercial **real-time multiplayer game-server framework** for an established
+multiplayer platform — and a **defensive, server-authoritative anti-cheat architecture** to
 go with it. Both are **ground-up and standalone**: no off-the-shelf base framework, no
 inherited event model, no borrowed schema. Every load order, every network contract, every
 persistence guarantee is something I designed and own end to end.
@@ -94,7 +94,7 @@ that guarantee for free, and no handler can opt out of it.
 
 ### Domains on a ledger-as-truth foundation
 
-Identity, permissions, and economy are modeled as **domains** over real **MariaDB**:
+Identity, permissions, and economy are modeled as **domains** over a real **SQL database**:
 
 - **Write-through, fail-closed persistence.** Authoritative state is persisted on the write
   path; if the store is unavailable, the operation is refused rather than completed in memory
@@ -125,7 +125,7 @@ order, the net choke point, and the domain logic, and runs in under a second wit
 dependencies. This is what runs on every change — the iteration tier.
 
 **Tier 2 — real-database boot-smoke (the authoritative gate).** A real server process against a
-*real* **MariaDB** in Docker. No mocked persistence — the actual SQL, the actual schema, the
+*real* **SQL database** in Docker. No mocked persistence — the actual SQL, the actual schema, the
 actual NOT-NULL constraints, the actual types. This tier is slower and heavier, and it is the
 one whose verdict *counts*. Tier 1 can pass; only Tier 2 can certify.
 
@@ -170,7 +170,7 @@ A gate that can't fail is theater. Every gate in the project ships with proof th
   isn't trusted because I wrote it carefully — it's trusted because I watched it fail on the
   thing it's supposed to catch.
 - **A cross-language golden-vector parity gate.** One difficulty-curve calculation exists in two
-  implementations — a **`Lua`** server-side version and a **`TypeScript`** UI port — and they
+  implementations — a **scripting-language** server-side version and a **`TypeScript`** UI port — and they
   must never disagree. Both assert the *same* shared golden vector (**29 rows**, including the
   `.5`-rounding edge cases that are exactly where two independent implementations silently
   drift). If the server and the UI ever compute a different answer for the same input, the
@@ -220,7 +220,7 @@ One increment added a **server-authority guard** to the core state-write primiti
 that drops a client trying to write a server-owned value. The fast mock suite went **fully
 green.** But the guard's realm check compared a platform call against the literal boolean `true`,
 and the real runtime returns a *truthy non-boolean* there. So on the real server, the guard
-misread the server's **own** boot-time state write as a client spoof, refused it, and the
+misread the server's **own** boot-time state write as a forged client write, refused it, and the
 framework **failed to boot** — every downstream check failing because nothing came up.
 
 The mock had stubbed that platform call to return a clean literal `true`, so the strictness bug
@@ -264,15 +264,15 @@ A portable recipe for verifying any system where the cheap tests can lie:
 - A **ground-up, standalone** real-time multiplayer game-server framework with a **server-
   authoritative** core — every inbound event funneled through one hardened middleware choke
   point, every authoritative write fail-closed, economy state derived from an **append-only,
-  partition-ready ledger** on real **MariaDB**, and right-to-erasure expressible as
+  partition-ready ledger** on a real **SQL database**, and right-to-erasure expressible as
   crypto-shred at the schema level.
 - A **three-tier verification ladder** (mock-native → real-database boot-smoke → synthetic-player
   population) whose authoritative tier **exposed eight real bugs that a 289/289-green mock suite
   hid** — the project's strongest evidence that mock-green is necessary but never sufficient.
 - **Biting quality gates**: an 11-check static gate, each with a negative-control fixture; a
   `--self-test` that proves every check goes red on its bad input; and a cross-language
-  golden-vector parity gate (**29 rows**, rounding edges included) that pins a `Lua` server
-  implementation and a `TypeScript` UI port to one shared truth.
+  golden-vector parity gate (**29 rows**, rounding edges included) that pins a scripting-language
+  server implementation and a `TypeScript` UI port to one shared truth.
 - A **premium, gamepad-first React 19 + Vite 6 + Tailwind** in-game UI with rebindable keybinds
   and a focus-tracking interaction model, browser-verified to the same evidence standard as the
   server.

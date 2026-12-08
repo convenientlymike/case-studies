@@ -4,13 +4,13 @@
 
 > **Status:** research & engineering. Told at the methodology level — the *transferable*
 > debugging discipline, not any specific application. Open-source components are named
-> (they're upstream: Mesa **KosmicKrisp**, **gfxstream**, QEMU); the workload that runs on
+> (they're upstream: a Mesa Vulkan-on-Metal driver, **gfxstream**, QEMU); the workload that runs on
 > top is intentionally omitted.
 
 ## Context
 
 I run a custom Android emulator on Apple Silicon whose graphics path is built **from source**:
-guest **Vulkan** → host **Metal**, via a Mesa-family driver (**KosmicKrisp**) paired with the
+guest **Vulkan** → host **Metal**, via a Mesa Vulkan-on-Metal driver paired with the
 **gfxstream** host backend. Because I own both ends of that stack, a crash in it isn't
 someone else's bug to wait on — it's mine to fix at the driver level.
 
