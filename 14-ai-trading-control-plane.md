@@ -1,4 +1,4 @@
-# An AI trading control plane with a 17-rail safety engine
+# An AI trading control plane with a 13-rail safety engine
 
 *Letting an LLM research and place trades on a real brokerage account — without it being able to do
 anything catastrophic, and without pretending it has an edge it hasn't proven.*
@@ -36,12 +36,13 @@ deliverable, not a footnote.
 
 ## Approach
 
-- **The rails dispose; the LLM only proposes.** Every order passes a single engine of **17 deterministic
-  rails** the model cannot edit or argue past — settled-cash, position/sector concentration, a drawdown
-  circuit-breaker, a hallucinated-ticker sanitizer, wash-sale/DRIP, limit-only entries, a cost-EV gate,
-  and a hard kill-switch. A blocked proposal is structurally un-approvable.
-- **Every rail paired with a forcing function.** 26 tests prove each rail *bites* — and a deliberately
-  broken rail turns the suite red (a passing gate is unproven until a negative control makes it fail).
+- **The rails dispose; the LLM only proposes.** Every order passes a single engine of **13 deterministic
+  rails** the model cannot edit: 10 only block, one blocks or warns (wash-sale/DRIP), and two only warn.
+  They cover settled cash, position/sector concentration, a drawdown circuit-breaker, a hallucinated-ticker
+  sanitizer, limit-only entries, a cost-EV check and a hard kill-switch. A blocked proposal is structurally
+  un-approvable; a warning goes to the human approver.
+- **Every rail paired with a forcing function.** 21 tests prove each rail *bites* — and neutralizing any
+  one of the 13 rails turns the suite red (a passing gate is unproven until a negative control makes it fail).
 - **Human-in-the-loop, by construction.** Approval is the *only* write path; nothing auto-executes.
   Approve/reject happens in a dashboard or from a phone (a Discord bot with buttons, operator-locked).
 - **Paper-first as a code path, not a promise.** A `mode` flag *physically routes around* the real
@@ -56,7 +57,7 @@ deliverable, not a footnote.
 
 ## Architecture
 
-- **Safety core (`packages/core`):** the 17 rails, a conservative paper-fill engine, a barbell strategy, and a
+- **Safety core (`packages/core`):** the 13 rails, a conservative paper-fill engine, a barbell strategy, and a
   cost model — pure, dependency-light, fully unit-tested with negative controls. (`TypeScript`)
 - **The brain (`packages/db`):** the broker API is a *sensor*; a local SQLite store is the *brain*. It owns
   everything analytical (FIFO tax lots, settled-cash, returns) plus an **append-only, hash-chained
